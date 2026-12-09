@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    document.documentElement.classList.remove("no-js");
+  </script>
+  <title>The Cooking of Joy</title>
+  <meta name="description" content="The Cooking of Joy is a cookbook of traditional recipes with added Joyisms, about small-town friends and fellowship. Content by Joy Shewchuck. Written by Steve Jenkins. Expected spring 2027.">
+  <link rel="canonical" href="https://daimare9.github.io/the-cooking-of-joy/">
+  <meta name="theme-color" content="#F3EADF">
+  <meta property="og:title" content="The Cooking of Joy">
+  <meta property="og:description" content="Traditional recipes with added Joyisms. A cookbook about small-town friends and fellowship, expected spring 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://daimare9.github.io/the-cooking-of-joy/">
+  <meta property="og:image" content="https://daimare9.github.io/the-cooking-of-joy/assets/cover.jpg">
+  <meta property="og:image:alt" content="Cover of The Cooking of Joy cookbook">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1152">
+  <meta property="og:image:height" content="1728">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Cooking of Joy">
+  <meta name="twitter:description" content="Traditional recipes with added Joyisms. A cookbook about small-town friends and fellowship, expected spring 2027.">
+  <meta name="twitter:image" content="https://daimare9.github.io/the-cooking-of-joy/assets/cover.jpg">
+  <meta name="twitter:image:alt" content="Cover of The Cooking of Joy cookbook">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/fraunces-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <div class="page">
+    <main id="content">
+      <div class="layout">
+        <figure class="cover">
+          <img
+            src="assets/cover.jpg"
+            width="1152"
+            height="1728"
+            alt="Cover of The Cooking of Joy cookbook"
+            fetchpriority="high"
+            decoding="async">
+        </figure>
+
+        <div class="sprinkles" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <!--
+          PAGE COPY
+          All visitor-facing words are in this block. Edit the text
+          and leave the tags in place.
+        -->
+        <div class="copy">
+          <header class="intro">
+            <p class="eyebrow">Expected spring 2027</p>
+            <h1>The Cooking of Joy</h1>
+            <p class="credits">
+              <span>Content by Joy Shewchuck</span>
+              <span>Written by Steve Jenkins</span>
+            </p>
+          </header>
+
+          <p class="tagline">Traditional recipes with added Joyisms!</p>
+          <p>It's a cookbook about small-town friends and fellowship in her community.</p>
+          <p>When the book is out, it will be available <span class="nowrap">on Amazon</span>.</p>
+          <p>Forewords by Joy and Steve, and a full recipe list, are coming soon.</p>
+
+          <section class="signup" aria-labelledby="notify-heading">
+            <h2 id="notify-heading">Get notified when the book is out</h2>
+
+            <!--
+              EMAIL SIGNUP
+              This form's action is the only place the provider URL goes.
+              Leave action="" until you choose a service. An empty action
+              does not send the address anywhere and shows "Signups open soon."
+              The email input name is "email". Rename it, and add hidden
+              fields inside the form, if your provider requires that.
+              See README.md.
+            -->
+            <form id="notify-form" action="" method="post">
+              <div class="notify-row">
+                <div class="field">
+                  <label for="email">Email address</label>
+                  <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
+                </div>
+                <button type="submit">Notify me</button>
+              </div>
+              <!-- Keep this sentence in sync with the no-provider message in README.md. -->
+              <p id="notify-note" class="note" role="status" tabindex="-1" hidden>Signups open soon.</p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>The Cooking of Joy</p>
+    </footer>
+    <!-- END PAGE COPY -->
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById("notify-form");
+      var note = document.getElementById("notify-note");
+      if (!form || !note) return;
+
+      form.addEventListener("submit", function (event) {
+        // getAttribute stays empty when action="".
+        // form.action would become this page's URL instead.
+        var endpoint = (form.getAttribute("action") || "").trim();
+        if (endpoint && endpoint !== "#") return;
+
+        event.preventDefault();
+        note.hidden = false;
+        note.focus();
+      });
+    }());
+  </script>
+</body>
+</html>
