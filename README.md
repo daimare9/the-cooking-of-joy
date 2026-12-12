@@ -14,20 +14,16 @@ The book cover is `assets/cover.jpg`. It is also the image used when the page is
 
 ## Connect the email signup
 
-The “Get notified when the book is out” form does not send mail yet. No email service is chosen.
+The “Get notified when the book is out” form is connected to [Kit](https://kit.com) (formerly ConvertKit) form `10324372`.
 
-While the form has no provider, submitting it does **not** sign anyone up and does not show a success message. It shows **Signups open soon.** Visitors without JavaScript see that same note instead of a button.
+- Form action: `https://app.kit.com/forms/10324372/subscriptions`
+- Method: `post`
+- Email field: `name="email_address"`
+- Hidden fields: none
 
-To connect a service later:
+The browser sends the form straight to Kit, including when JavaScript is turned off. Check Kit’s confirmation page to be sure the address arrived. The page does not load Kit’s external script.
 
-1. Open `index.html` and find `<form id="notify-form"`.
-2. Set that form’s `action` to your provider’s form endpoint. This attribute is the only place the URL goes. Example: `action="https://example.com/subscribe"`.
-3. Most providers expect `method="post"`, which is already set. Change the method if yours asks for `get`.
-4. The email field is `name="email"`. If the provider expects a different name (Mailchimp often uses `EMAIL`), rename that attribute to match.
-5. If the provider needs extra hidden fields, paste them inside the form, under the email field.
-6. Leave `action=""` to keep the current behavior. An empty action never pretends the signup worked.
-
-After you set a real `action`, the browser sends the form straight to that provider, including when JavaScript is turned off. Check the provider’s own confirmation page to be sure the address arrived.
+Leave `action=""` to fall back to the placeholder. An empty action never sends the address anywhere and never pretends the signup worked. Submitting it shows **Signups open soon.** Visitors without JavaScript see that same note instead of a button.
 
 ## Publish
 
@@ -35,7 +31,7 @@ After you set a real `action`, the browser sends the form straight to that provi
 
 One-time setup: in the repository **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
 
-There is no custom domain yet, and there is no `CNAME` file.
+The custom domain `thecookingofjoy.com` is live on GitHub Pages. It is configured in the repository Pages settings, and HTTPS is enforced.
 
 ## Files
 
