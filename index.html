@@ -75,17 +75,16 @@
             <!--
               EMAIL SIGNUP
               This form's action is the only place the provider URL goes.
-              Leave action="" until you choose a service. An empty action
-              does not send the address anywhere and shows "Signups open soon."
-              The email input name is "email". Rename it, and add hidden
-              fields inside the form, if your provider requires that.
-              See README.md.
+              It posts to Kit form 10324372. The email input name is
+              "email_address". Kit needs no hidden fields.
+              An empty action does not send the address anywhere and shows
+              "Signups open soon." See README.md.
             -->
-            <form id="notify-form" action="" method="post">
+            <form id="notify-form" action="https://app.kit.com/forms/10324372/subscriptions" method="post">
               <div class="notify-row">
                 <div class="field">
                   <label for="email">Email address</label>
-                  <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
+                  <input id="email" name="email_address" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
                 </div>
                 <button type="submit">Notify me</button>
               </div>
