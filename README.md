@@ -4,7 +4,7 @@ Coming-soon page for the cookbook **The Cooking of Joy**.
 
 Content by Joy Shewchuck. Written by Steve Jenkins. Expected spring 2027.
 
-The page is plain HTML and CSS. There is no build step. It is published with GitHub Pages at [https://daimare9.github.io/the-cooking-of-joy/](https://daimare9.github.io/the-cooking-of-joy/).
+The page is plain HTML and CSS. Open `index.html` locally as-is. GitHub Pages publishes a stamped copy at [https://daimare9.github.io/the-cooking-of-joy/](https://daimare9.github.io/the-cooking-of-joy/).
 
 ## Edit the page copy
 
@@ -27,7 +27,7 @@ Leave `action=""` to fall back to the placeholder. An empty action never sends t
 
 ## Publish
 
-`.github/workflows/pages.yml` deploys the site to GitHub Pages on every push to `main`.
+`.github/workflows/pages.yml` deploys the site to GitHub Pages on every push to `main`. The workflow copies the site, then stamps local CSS, image, font, and icon URLs with `?v=<short-sha>` so phones and returning visitors load the new files after each deploy. Open Graph and Twitter image URLs stay unversioned. `index.html` in the repository is left unstamped so it still works when opened locally.
 
 One-time setup: in the repository **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
 
@@ -37,6 +37,7 @@ The custom domain `thecookingofjoy.com` is live on GitHub Pages. It is configure
 
 - `index.html` — page and copy
 - `styles.css` — layout and colors
+- `scripts/cache-bust.py` — Pages build stamp for cache-busting
 - `assets/cover.jpg` — book cover
 - `favicon.svg` — tab icon
 - `fonts/` — Fraunces and Source Sans 3, self-hosted under the SIL Open Font License (`fonts/OFL-Fraunces.txt`, `fonts/OFL-SourceSans3.txt`)
